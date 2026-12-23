@@ -13,9 +13,21 @@ window.houseSVG = `<svg class="ph__house" viewBox="0 0 400 260" fill="none" aria
   </g>
 </svg>`;
 
+/* Адаптивные изображения: из URL с параметром w= генерируем srcset 800w/1600w.
+   Браузер сам выберет размер под экран и DPI — на телефонах грузится ~800px версия. */
+window.imgSrcset = src => {
+  if (!/[?&]w=\d+/.test(src)) return '';
+  const base = src.replace(/([?&]w=)\d+/, '$1');
+  return `${base}800 800w, ${base}1600 1600w`;
+};
+window.imgAttrs = (src, alt = '') => {
+  const ss = imgSrcset(src);
+  return `src="${src}"${ss ? ` srcset="${ss}" sizes="(max-width: 700px) 100vw, 50vw"` : ''} alt="${alt}" decoding="async"`;
+};
+
 /* Медиа-блок: фото или градиент-заглушка */
 function mediaHTML(src, cls = '', alt = '') {
-  if (src) return `<img src="${src}" alt="${alt}" loading="lazy" class="ph-img">`;
+  if (src) return `<img ${imgAttrs(src, alt)} loading="lazy" class="ph-img">`;
   return `<div class="ph-fallback"></div>`;
 }
 
@@ -79,12 +91,12 @@ window.openProjectModal = id => {
   const media = m.querySelector('.modal__media');
   const imgs = p.images || [];
   media.innerHTML = imgs.length
-    ? `<img id="modal-main-img" src="${imgs[0]}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover">`
+    ? `<img ${imgAttrs(imgs[0], p.name)} id="modal-main-img" style="width:100%;height:100%;object-fit:cover">`
     : houseSVG;
 
   const thumbs = imgs.length > 1 ? `
     <div class="modal__thumbs">
-      ${imgs.map((src, i) => `<img src="${src}" data-mi="${i}" alt="Фото ${i+1} проекта ${p.name}" loading="lazy" class="${i===0?'active':''}">`).join('')}
+      ${imgs.map((src, i) => `<img src="${src.replace(/([?&]w=)\d+/, '$1800')}" data-mi="${i}" alt="Фото ${i+1} проекта ${p.name}" loading="lazy" decoding="async" class="${i===0?'active':''}">`).join('')}
     </div>` : '';
 
   m.querySelector('.modal__body').innerHTML = `

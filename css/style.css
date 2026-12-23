@@ -130,7 +130,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.15; font-weight: 
 }
 .hero__photo {
   position: absolute; inset: 0; z-index: 1;
-  background-size: cover; background-position: center;
+  width: 100%; height: 100%; object-fit: cover; object-position: center;
   animation: heroZoom 14s ease-out forwards;
 }
 @keyframes heroZoom { from { transform: scale(1.08); } to { transform: scale(1); } }
