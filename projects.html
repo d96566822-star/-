@@ -1,0 +1,158 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Проекты каркасных домов в Новосибирске — каталог с ценами | КаркасСтрой</title>
+<meta name="description" content="Каталог проектов каркасных домов 60–150 м² для Новосибирска и Новосибирской области: планировки, комплектация, стоимость строительства. Фильтры по площади, этажности и цене.">
+<meta name="keywords" content="проекты каркасных домов с ценами новосибирск, каркасные дома новосибирская область, заказать каркасный дом в новосибирске">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23a3763f'/><path d='M30 62 50 40l20 22v18H30z' fill='%23fff'/></svg>">
+</head>
+<body>
+
+<header class="header">
+  <div class="container header__inner">
+    <a class="logo" href="index.html">
+      <span class="logo__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M10 20v-5h4v5"/></svg></span>
+      <span>КаркасСтрой<small>дома под ключ · Новосибирск</small></span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">Главная</a>
+      <a href="projects.html" class="active">Проекты</a>
+      <a href="calculator.html">Калькулятор</a>
+      <a href="packages.html">Комплектации</a>
+      <a href="gallery.html">Галерея</a>
+      <a href="index.html#contacts">Контакты</a>
+    </nav>
+    <div class="header__cta">
+      <a class="header__phone" href="tel:+78005553535">+7 (800) 555-35-35</a>
+      <a class="btn btn--primary btn--sm" href="index.html#order">Рассчитать дом</a>
+      <button class="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<nav class="mobile-nav">
+  <a href="index.html">Главная</a>
+  <a href="projects.html">Проекты домов</a>
+  <a href="calculator.html">Калькулятор стоимости</a>
+  <a href="packages.html">Комплектации</a>
+  <a href="gallery.html">Фотогалерея</a>
+  <a href="index.html#about">О компании</a>
+  <a href="index.html#contacts">Контакты</a>
+  <a class="btn btn--primary" href="index.html#order">Рассчитать дом</a>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumbs"><a href="index.html">Главная</a> / Проекты домов</div>
+    <h1>Проекты каркасных домов в Новосибирске</h1>
+    <p>Готовые и адаптируемые планировки от 60 до 150 м² с ценами для Новосибирска и Новосибирской области. Каждый проект можно доработать под ваш участок и бюджет — или рассчитать стоимость в калькуляторе.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:56px">
+  <div class="container">
+    <div class="filters">
+      <label>Площадь, м²</label>
+      <input type="number" id="f-area-min" min="40" max="250" placeholder="от" value="40">
+      <span style="color:var(--gray)">—</span>
+      <input type="number" id="f-area-max" min="40" max="250" placeholder="до" value="250">
+      <label style="margin-left:14px">Этажность</label>
+      <select id="f-floors">
+        <option value="any">Любая</option>
+        <option value="1">1 этаж</option>
+        <option value="2">2 этажа</option>
+      </select>
+      <label style="margin-left:14px">Цена, ₽</label>
+      <input type="number" id="f-price-min" min="0" step="100000" placeholder="от">
+      <span style="color:var(--gray)">—</span>
+      <input type="number" id="f-price-max" min="0" step="100000" placeholder="до">
+      <button class="reset" id="f-reset">Сбросить</button>
+    </div>
+    <div class="projects-grid" id="projects-grid"></div>
+    <div class="empty-state" id="empty-state" hidden>
+      <h3>Ничего не найдено</h3>
+      <p>Попробуйте расширить диапазон площади или цены.</p>
+      <button class="btn btn--primary" id="empty-reset" style="margin-top:18px">Сбросить фильтры</button>
+    </div>
+    <p style="margin-top:36px;font-size:.82rem;color:var(--gray)">* Цены указаны ориентировочно для Новосибирска и Новосибирской области (демонстрационные данные) и включают базовую комплектацию «тёплый контур». Финальная стоимость фиксируется в проектной смете.</p>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <a class="logo" href="index.html"><span class="logo__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M10 20v-5h4v5"/></svg></span><span style="color:#fff">КаркасСтрой<small>дома под ключ · Новосибирск</small></span></a>
+        <p class="footer__about">Строительство современных каркасных домов под ключ: от проекта и фундамента до чистовой отделки и сдачи ключей.</p>
+      </div>
+      <div><h4>Навигация</h4><ul>
+        <li><a href="index.html">Главная</a></li><li><a href="projects.html">Проекты домов</a></li>
+        <li><a href="calculator.html">Калькулятор</a></li><li><a href="packages.html">Комплектации</a></li>
+        <li><a href="gallery.html">Фотогалерея</a></li></ul></div>
+      <div><h4>Компания</h4><ul>
+        <li><a href="index.html#about">О компании</a></li><li><a href="index.html#order">Заявка на расчёт</a></li>
+        <li><a href="index.html#contacts">Контакты</a></li></ul></div>
+      <div><h4>Контакты</h4><ul id="footer-contacts"></ul></div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span id="year"></span> КаркасСтрой. Все права защищены.</span>
+      <span>Политика конфиденциальности</span>
+    </div>
+    <p class="footer__disclaimer">Цены на сайте носят демонстрационный характер и не являются публичной офертой.</p>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+<script src="js/site.js"></script>
+<script>
+const S = window.SITE, fmt = window.fmtPrice;
+document.getElementById('year').textContent = new Date().getFullYear();
+const C = S.contacts;
+document.getElementById('footer-contacts').innerHTML = [
+  C.phone && `<li><a href="${C.phoneHref}">${C.phone}</a></li>`,
+  C.email && `<li><a href="mailto:${C.email}">${C.email}</a></li>`,
+  `<li>${C.region}</li>`,
+  C.hours && `<li>${C.hours}</li>`
+].filter(Boolean).join('');
+document.querySelectorAll('.header__phone').forEach(a => {
+  if (C.phone) { a.href = C.phoneHref; a.textContent = C.phone; } else a.style.display = 'none';
+});
+
+const grid = document.getElementById('projects-grid');
+const empty = document.getElementById('empty-state');
+const F = { amin: 40, amax: 250, floors: 'any', pmin: '', pmax: '' };
+
+function render() {
+  const list = S.projects.filter(p =>
+    p.area >= F.amin && p.area <= F.amax &&
+    (F.floors === 'any' || p.floors == F.floors) &&
+    (F.pmin === '' || p.price >= +F.pmin) &&
+    (F.pmax === '' || p.price <= +F.pmax)
+  );
+  grid.innerHTML = list.map(projectCard).join('');
+  empty.hidden = list.length > 0;
+}
+
+const bind = (id, key) => document.getElementById(id).addEventListener('input', e => { F[key] = e.target.value; render(); });
+bind('f-area-min','amin'); bind('f-area-max','amax');
+bind('f-price-min','pmin'); bind('f-price-max','pmax');
+document.getElementById('f-floors').addEventListener('change', e => { F.floors = e.target.value; render(); });
+function reset() {
+  Object.assign(F, { amin: 40, amax: 250, floors: 'any', pmin: '', pmax: '' });
+  ['f-area-min','f-area-max','f-price-min','f-price-max'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('f-area-min').value = 40; document.getElementById('f-area-max').value = 250;
+  document.getElementById('f-floors').value = 'any';
+  render();
+}
+document.getElementById('f-reset').addEventListener('click', reset);
+document.getElementById('empty-reset').addEventListener('click', reset);
+render();
+</script>
+</body>
+</html>

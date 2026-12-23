@@ -1,0 +1,159 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Фотогалерея — каркасные дома в Новосибирске | КаркасСтрой</title>
+<meta name="description" content="Фотографии каркасных домов в Новосибирске и Новосибирской области: фасады, интерьеры, террасы, этапы строительства.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23a3763f'/><path d='M30 62 50 40l20 22v18H30z' fill='%23fff'/></svg>">
+</head>
+<body>
+
+<header class="header">
+  <div class="container header__inner">
+    <a class="logo" href="index.html">
+      <span class="logo__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M10 20v-5h4v5"/></svg></span>
+      <span>КаркасСтрой<small>дома под ключ · Новосибирск</small></span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">Главная</a>
+      <a href="projects.html">Проекты</a>
+      <a href="calculator.html">Калькулятор</a>
+      <a href="packages.html">Комплектации</a>
+      <a href="gallery.html" class="active">Галерея</a>
+      <a href="index.html#contacts">Контакты</a>
+    </nav>
+    <div class="header__cta">
+      <a class="header__phone" href="tel:+78005553535">+7 (800) 555-35-35</a>
+      <a class="btn btn--primary btn--sm" href="index.html#order">Рассчитать дом</a>
+      <button class="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<nav class="mobile-nav">
+  <a href="index.html">Главная</a><a href="projects.html">Проекты домов</a>
+  <a href="calculator.html">Калькулятор стоимости</a><a href="packages.html">Комплектации</a>
+  <a href="gallery.html">Фотогалерея</a><a href="index.html#about">О компании</a>
+  <a href="index.html#contacts">Контакты</a>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumbs"><a href="index.html">Главная</a> / Фотогалерея</div>
+    <h1>Каркасные дома в Новосибирске — в фотографиях</h1>
+    <p>Готовые дома, фасады, интерьеры и этапы строительства в Новосибирске и Новосибирской области. Чтобы добавить реальные фото компании, замените значения в массиве <code>gallery</code> в <code>js/config.js</code> на пути к изображениям.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:56px">
+  <div class="container">
+    <div class="gallery-filters" id="gal-filters"></div>
+    <div class="gallery-grid" id="gallery-grid"></div>
+  </div>
+</section>
+
+<!-- Лайтбокс -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox__close" aria-label="Закрыть">×</button>
+  <button class="lightbox__btn lightbox__btn--prev" aria-label="Назад">‹</button>
+  <div style="text-align:center">
+    <div class="ph" id="lb-media" style="width:min(1100px,92vw);aspect-ratio:16/10;border-radius:14px;overflow:hidden;position:relative"></div>
+    <div class="lightbox__cap" id="lb-cap"></div>
+  </div>
+  <button class="lightbox__btn lightbox__btn--next" aria-label="Вперёд">›</button>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <a class="logo" href="index.html"><span class="logo__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M10 20v-5h4v5"/></svg></span><span style="color:#fff">КаркасСтрой<small>дома под ключ · Новосибирск</small></span></a>
+        <p class="footer__about">Строительство современных каркасных домов под ключ.</p>
+      </div>
+      <div><h4>Навигация</h4><ul>
+        <li><a href="index.html">Главная</a></li><li><a href="projects.html">Проекты</a></li>
+        <li><a href="calculator.html">Калькулятор</a></li><li><a href="packages.html">Комплектации</a></li>
+        <li><a href="gallery.html">Галерея</a></li></ul></div>
+      <div><h4>Компания</h4><ul>
+        <li><a href="index.html#about">О компании</a></li><li><a href="index.html#order">Заявка</a></li>
+        <li><a href="index.html#contacts">Контакты</a></li></ul></div>
+      <div><h4>Контакты</h4><ul id="footer-contacts"></ul></div>
+    </div>
+    <div class="footer__bottom"><span>© <span id="year"></span> КаркасСтрой.</span><span>Политика конфиденциальности</span></div>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+<script src="js/site.js"></script>
+<script>
+const S = window.SITE;
+document.getElementById('year').textContent = new Date().getFullYear();
+const C = S.contacts;
+document.getElementById('footer-contacts').innerHTML = [
+  C.phone && `<li><a href="${C.phoneHref}">${C.phone}</a></li>`,
+  C.email && `<li><a href="mailto:${C.email}">${C.email}</a></li>`,
+  `<li>${C.region}</li>`,
+  C.hours && `<li>${C.hours}</li>`
+].filter(Boolean).join('');
+document.querySelectorAll('.header__phone').forEach(a => {
+  if (C.phone) { a.href = C.phoneHref; a.textContent = C.phone; } else a.style.display = 'none';
+});
+
+/* Категории */
+const cats = ['Все', ...new Set(S.gallery.map(g => g.cat))];
+let currentCat = 'Все';
+
+function renderFilters() {
+  document.getElementById('gal-filters').innerHTML = cats.map(c =>
+    `<button class="gal-chip ${c === currentCat ? 'active' : ''}" data-cat="${c}">${c}</button>`).join('');
+  document.querySelectorAll('.gal-chip').forEach(b => b.addEventListener('click', () => {
+    currentCat = b.dataset.cat; renderFilters(); renderGrid();
+  }));
+}
+
+function renderGrid() {
+  const list = S.gallery.map((g, i) => ({ ...g, i })).filter(g => currentCat === 'Все' || g.cat === currentCat);
+  document.getElementById('gallery-grid').innerHTML = list.map(g => `
+    <div class="gallery-item" data-idx="${g.i}">
+      ${g.img ? `<img src="${g.img.replace('w=1600','w=800')}" alt="${g.title}" loading="lazy">` : `<div class="ph ${g.ph}">${houseSVG}</div>`}
+      <span class="gallery-item__cat">${g.cat}</span>
+      <div class="gallery-item__cap">${g.title}</div>
+    </div>`).join('');
+  document.querySelectorAll('.gallery-item').forEach(el =>
+    el.addEventListener('click', () => openLB(+el.dataset.idx)));
+}
+
+/* Лайтбокс */
+let lbIdx = 0;
+const lb = document.getElementById('lightbox');
+function openLB(i) {
+  lbIdx = i;
+  const g = S.gallery[i];
+  const media = document.getElementById('lb-media');
+  media.className = 'ph';
+  media.innerHTML = g.img ? `<img src="${g.img}" alt="${g.title}">` : `<div class="ph ${g.ph}">${houseSVG}</div>`;
+  document.getElementById('lb-cap').textContent = `${g.title} · ${g.cat}`;
+  lb.classList.add('open'); document.body.style.overflow = 'hidden';
+}
+function step(d) { openLB((lbIdx + d + S.gallery.length) % S.gallery.length); }
+function closeLB() { lb.classList.remove('open'); document.body.style.overflow = ''; }
+document.querySelector('.lightbox__btn--prev').addEventListener('click', () => step(-1));
+document.querySelector('.lightbox__btn--next').addEventListener('click', () => step(1));
+document.querySelector('.lightbox__close').addEventListener('click', closeLB);
+lb.addEventListener('click', e => { if (e.target === lb) closeLB(); });
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLB();
+  if (e.key === 'ArrowLeft') step(-1);
+  if (e.key === 'ArrowRight') step(1);
+});
+
+renderFilters(); renderGrid();
+</script>
+</body>
+</html>

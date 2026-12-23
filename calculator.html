@@ -1,0 +1,283 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Калькулятор стоимости каркасного дома в Новосибирске | КаркасСтрой</title>
+<meta name="description" content="Рассчитайте предварительную стоимость каркасного дома в Новосибирске и Новосибирской области: площадь, этажность, фундамент, кровля, утепление и комплектация.">
+<meta name="keywords" content="стоимость каркасного дома новосибирск, калькулятор каркасного дома, заказать каркасный дом в новосибирске">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23a3763f'/><path d='M30 62 50 40l20 22v18H30z' fill='%23fff'/></svg>">
+</head>
+<body>
+
+<header class="header">
+  <div class="container header__inner">
+    <a class="logo" href="index.html">
+      <span class="logo__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M10 20v-5h4v5"/></svg></span>
+      <span>КаркасСтрой<small>дома под ключ · Новосибирск</small></span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">Главная</a>
+      <a href="projects.html">Проекты</a>
+      <a href="calculator.html" class="active">Калькулятор</a>
+      <a href="packages.html">Комплектации</a>
+      <a href="gallery.html">Галерея</a>
+      <a href="index.html#contacts">Контакты</a>
+    </nav>
+    <div class="header__cta">
+      <a class="header__phone" href="tel:+78005553535">+7 (800) 555-35-35</a>
+      <a class="btn btn--primary btn--sm" href="index.html#order">Рассчитать дом</a>
+      <button class="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<nav class="mobile-nav">
+  <a href="index.html">Главная</a><a href="projects.html">Проекты домов</a>
+  <a href="calculator.html">Калькулятор стоимости</a><a href="packages.html">Комплектации</a>
+  <a href="gallery.html">Фотогалерея</a><a href="index.html#about">О компании</a>
+  <a href="index.html#contacts">Контакты</a>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumbs"><a href="index.html">Главная</a> / Калькулятор</div>
+    <h1>Калькулятор стоимости дома в Новосибирске</h1>
+    <p>Расчёт стоимости строительства каркасного дома с учётом региона — Новосибирск и Новосибирская область. Выберите параметры — цена пересчитается автоматически. Тарифы задаются в файле <code>js/config.js</code> и редактируются администратором сайта.</p>
+    <span class="calc-demo-badge" style="margin-top:18px">📍 Регион расчёта: <b id="calc-region"></b></span>
+  </div>
+</section>
+
+<section class="section" style="padding-top:56px">
+  <div class="container calc-layout">
+
+    <!-- ===== ФОРМА ПАРАМЕТРОВ ===== -->
+    <div class="calc-panel">
+      <div class="calc-group">
+        <label class="calc-group__title">Площадь дома: <span class="calc-range__value" id="v-area">120 м²</span></label>
+        <div class="calc-range">
+          <input type="range" id="p-area" min="40" max="250" step="5" value="120">
+          <div style="display:flex;justify-content:space-between;font-size:.78rem;color:var(--gray);font-weight:600">
+            <span>40 м²</span><span>250 м²</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-group">
+        <span class="calc-group__title">Количество этажей</span>
+        <div class="calc-tiles" id="g-floors">
+          <button class="calc-tile" data-val="1">1 этаж<small>до 3,2 м потолки</small></button>
+          <button class="calc-tile" data-val="2">2 этажа<small>мансарда или полноценный 2-й</small></button>
+        </div>
+      </div>
+
+      <div class="calc-group">
+        <span class="calc-group__title">Тип фундамента</span>
+        <div class="calc-tiles" id="g-foundation"></div>
+      </div>
+
+      <div class="calc-group">
+        <span class="calc-group__title">Тип кровли</span>
+        <div class="calc-tiles" id="g-roof"></div>
+      </div>
+
+      <div class="calc-group">
+        <span class="calc-group__title">Утепление</span>
+        <div class="calc-tiles" id="g-insulation"></div>
+      </div>
+
+      <div class="calc-group">
+        <span class="calc-group__title">Комплектация <small>— что входит в цену за м²</small></span>
+        <div class="calc-tiles" id="g-kit"></div>
+      </div>
+
+      <div class="calc-group">
+        <span class="calc-group__title">Дополнительные опции</span>
+        <div class="calc-checks" id="g-options"></div>
+      </div>
+
+      <div id="demo-badge-slot"></div>
+    </div>
+
+    <!-- ===== РЕЗУЛЬТАТ ===== -->
+    <aside class="calc-result">
+      <div class="calc-result__label">Примерная общая стоимость</div>
+      <div class="calc-result__price" id="r-price">—</div>
+      <span class="calc-result__sqm" id="r-sqm">— ₽/м²</span>
+
+      <div class="calc-result__title">В стоимость включено</div>
+      <ul id="r-kit"></ul>
+
+      <div class="calc-result__extras">
+        <h4>Возможные дополнительные расходы</h4>
+        <ul>
+          <li>• Подключение коммуникаций к сетям на участке</li>
+          <li>• Геология и геодезия (при необходимости)</li>
+          <li>• Благоустройство участка, забор, дорожки</li>
+          <li>• Чистовая мебель и декор</li>
+        </ul>
+      </div>
+
+      <a class="btn btn--primary btn--block" href="#" id="r-cta">Получить подробную смету</a>
+      <a class="btn btn--ghost-light btn--block" href="index.html#order">Оставить заявку на расчёт</a>
+      <p class="calc-result__fine"><b>Стоимость предварительная. Итоговая цена определяется после согласования проекта, комплектации и сметы.</b><br>Тарифы для Новосибирска и Новосибирской области — демо-значения, редактируются в <code style="color:#9aa1ab">config.js</code>.</p>
+    </aside>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <a class="logo" href="index.html"><span class="logo__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M10 20v-5h4v5"/></svg></span><span style="color:#fff">КаркасСтрой<small>дома под ключ · Новосибирск</small></span></a>
+        <p class="footer__about">Строительство современных каркасных домов под ключ.</p>
+      </div>
+      <div><h4>Навигация</h4><ul>
+        <li><a href="index.html">Главная</a></li><li><a href="projects.html">Проекты</a></li>
+        <li><a href="calculator.html">Калькулятор</a></li><li><a href="packages.html">Комплектации</a></li>
+        <li><a href="gallery.html">Галерея</a></li></ul></div>
+      <div><h4>Компания</h4><ul>
+        <li><a href="index.html#about">О компании</a></li><li><a href="index.html#order">Заявка</a></li>
+        <li><a href="index.html#contacts">Контакты</a></li></ul></div>
+      <div><h4>Контакты</h4><ul id="footer-contacts"></ul></div>
+    </div>
+    <div class="footer__bottom"><span>© <span id="year"></span> КаркасСтрой.</span><span>Цены демонстрационные</span></div>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+<script>
+const S = window.SITE, T = S.tariffs, fmt = window.fmtPrice;
+document.getElementById('year').textContent = new Date().getFullYear();
+const C = S.contacts;
+document.getElementById('footer-contacts').innerHTML = [
+  C.phone && `<li><a href="${C.phoneHref}">${C.phone}</a></li>`,
+  C.email && `<li><a href="mailto:${C.email}">${C.email}</a></li>`,
+  `<li>${C.region}</li>`,
+  C.hours && `<li>${C.hours}</li>`
+].filter(Boolean).join('');
+document.querySelectorAll('.header__phone').forEach(a => {
+  if (C.phone) { a.href = C.phoneHref; a.textContent = C.phone; } else a.style.display = 'none';
+});
+document.getElementById('calc-region').textContent = T.region;
+
+/* ===== Состояние ===== */
+const state = {
+  area: 120, floors: 1,
+  foundation: 'pile', roof: 'gable', insulation: 'standard', kit: 'warm',
+  options: new Set()
+};
+// URL-параметры из карточек проектов: calculator.html?area=90&floors=2
+const qs = new URLSearchParams(location.search);
+if (qs.get('area')) state.area = Math.min(250, Math.max(40, +qs.get('area') || 120));
+if (qs.get('floors')) state.floors = +qs.get('floors') === 2 ? 2 : 1;
+const savedKit = sessionStorage.getItem('calc_kit');
+if (savedKit && T.kits[savedKit]) state.kit = savedKit;
+
+/* ===== Построение контролов ===== */
+function tiles(containerId, obj, key, formatter) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = Object.entries(obj).map(([k, v]) => `
+    <button class="calc-tile" data-val="${k}">${v.name}${formatter ? `<small>${formatter(v, k)}</small>` : ''}</button>`
+  ).join('');
+  el.addEventListener('click', e => {
+    const b = e.target.closest('.calc-tile'); if (!b) return;
+    el.querySelectorAll('.calc-tile').forEach(t => t.classList.remove('active'));
+    b.classList.add('active');
+    state[key] = b.dataset.val;
+    recalc();
+  });
+  // активный по умолчанию
+  const def = el.querySelector(`[data-val="${state[key]}"]`);
+  def && def.classList.add('active');
+}
+
+tiles('g-foundation', T.foundations, 'foundation', v => v.add ? `+${fmt(v.add)}/м²` : 'без наценки');
+tiles('g-roof', T.roofs, 'roof', v => v.add ? `+${fmt(v.add)}/м²` : 'без наценки');
+tiles('g-insulation', T.insulations, 'insulation', v => v.add ? `+${fmt(v.add)}/м²` : 'без наценки');
+tiles('g-kit', T.kits, 'kit', v => v.perSqm ? `+${fmt(v.perSqm)}/м²` : 'базовая');
+
+// этажи
+document.getElementById('g-floors').innerHTML = `
+  <button class="calc-tile" data-val="1">1 этаж<small>экономия на перекрытиях</small></button>
+  <button class="calc-tile" data-val="2">2 этажа<small>+${fmt(T.perFloor)}/м²</small></button>`;
+document.getElementById('g-floors').addEventListener('click', e => {
+  const b = e.target.closest('.calc-tile'); if (!b) return;
+  document.querySelectorAll('#g-floors .calc-tile').forEach(t => t.classList.remove('active'));
+  b.classList.add('active'); state.floors = +b.dataset.val; recalc();
+});
+document.querySelector(`#g-floors [data-val="${state.floors}"]`).classList.add('active');
+
+// опции
+document.getElementById('g-options').innerHTML = Object.entries(T.options).map(([k, v]) => `
+  <label class="calc-check"><input type="checkbox" data-opt="${k}"><span>${v.name}<small>${fmt(v.price)}</small></span></label>`).join('');
+document.getElementById('g-options').addEventListener('change', e => {
+  const k = e.target.dataset.opt; if (!k) return;
+  e.target.checked ? state.options.add(k) : state.options.delete(k);
+  recalc();
+});
+
+// площадь
+const areaInp = document.getElementById('p-area');
+areaInp.value = state.area;
+areaInp.addEventListener('input', () => { state.area = +areaInp.value; recalc(); });
+
+/* ===== Состав комплектаций (для блока «включено») ===== */
+const KIT_CONTENTS = {
+  warm: ['Каркас и фундамент', 'Кровля и утепление 150–200 мм', 'Окна и двери ПВХ', 'Инженерные трассы (черновые)'],
+  rough: ['Всё из «Тёплого контура»', 'Черновые полы и перегородки', 'Предчистовая отделка', 'Разводка электрики и воды'],
+  turnkey: ['Всё из «Предчистовой»', 'Чистовая отделка под ключ', 'Сантехника и электрика', 'Благоустройство и уборка']
+};
+
+/* ===== Пересчёт ===== */
+const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>';
+function recalc() {
+  const A = state.area;
+  const perM2 = T.basePerSqm
+    + (state.floors === 2 ? T.perFloor : 0)
+    + T.foundations[state.foundation].add
+    + T.roofs[state.roof].add
+    + T.insulations[state.insulation].add
+    + T.kits[state.kit].perSqm;
+  let total = perM2 * A;
+  state.options.forEach(k => total += T.options[k].price);
+
+  document.getElementById('v-area').textContent = `${A} м²`;
+  areaInp.value = A;
+  document.getElementById('r-price').innerHTML = `${fmt(total)} <small>ориентировочно</small>`;
+  document.getElementById('r-sqm').textContent = `≈ ${fmt(perM2)}/м²`;
+  document.getElementById('r-kit').innerHTML = KIT_CONTENTS[state.kit].map(x => `<li>${CHECK}${x}</li>`).join('');
+
+  // CTA с параметрами
+  const cta = document.getElementById('r-cta');
+  cta.href = `index.html#order`;
+  cta.onclick = () => {
+    sessionStorage.setItem('lead_prefill', JSON.stringify({ area: A, kit: T.kits[state.kit].name }));
+  };
+
+  // пометка о демо-тарифах
+  const slot = document.getElementById('demo-badge-slot');
+  slot.innerHTML = T.demoMode
+    ? `<span class="calc-demo-badge">⚠ Тарифы демонстрационные — финальная цена в смете</span>` : '';
+}
+recalc();
+sessionStorage.removeItem('calc_kit');
+
+/* Подставить параметры в форму заявки, если пришли из калькулятора */
+const pre = sessionStorage.getItem('lead_prefill');
+if (pre) {
+  try {
+    const d = JSON.parse(pre);
+    const areaF = document.getElementById('f-area'); const kitF = document.getElementById('f-kit');
+    if (areaF && d.area) areaF.value = d.area;
+    if (kitF && d.kit) kitF.value = d.kit;
+    sessionStorage.removeItem('lead_prefill');
+  } catch {}
+}
+</script>
+</body>
+</html>
